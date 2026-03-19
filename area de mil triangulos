@@ -1,0 +1,43 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int n = 1000;
+
+        // Matriz: base y altura
+        double[,] triangulos = new double[n, 2];
+
+        // Vector de areas
+        double[] areas = new double[n];
+
+        Random rand = new Random();
+
+        // Generar datos automaticamente
+        for (int i = 0; i < n; i++)
+        {
+            triangulos[i, 0] = rand.Next(1, 100); // base
+            triangulos[i, 1] = rand.Next(1, 100); // altura
+        }
+
+        // Calcular areas
+        for (int i = 0; i < n; i++)
+        {
+            areas[i] = (triangulos[i, 0] * triangulos[i, 1]) / 2;
+        }
+
+        // Mostrar los 1000 resultados
+        Console.WriteLine("\n--- AREAS DE LOS 1000 TRIANGULOS ---");
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.WriteLine(
+                "Triangulo " + (i + 1) +
+                ": Base=" + triangulos[i, 0] +
+                " Altura=" + triangulos[i, 1] +
+                " Area=" + areas[i]
+            );
+        }
+    }
+}
