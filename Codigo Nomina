@@ -1,0 +1,59 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int n = 50;
+
+        // Matriz: 0=nombre, 1=horas, 2=valorHora
+        string[,] empleados = new string[n, 3];
+
+        // Vector de salarios
+        double[] salarios = new double[n];
+
+        // INGRESO DE DATOS
+        for (int i = 0; i < n; i++)
+        {
+            Console.WriteLine("\nEmpleado " + (i + 1));
+
+            Console.Write("Nombre: ");
+            empleados[i, 0] = Console.ReadLine();
+
+            Console.Write("Horas trabajadas: ");
+            empleados[i, 1] = Console.ReadLine();
+
+            Console.Write("Valor por hora: ");
+            empleados[i, 2] = Console.ReadLine();
+        }
+
+        // CALCULO DE SALARIOS
+        for (int i = 0; i < n; i++)
+        {
+            double horas = Convert.ToDouble(empleados[i, 1]);
+            double valor = Convert.ToDouble(empleados[i, 2]);
+
+            salarios[i] = horas * valor;
+        }
+
+        // MOSTRAR NOMINA
+        Console.WriteLine("\n===== NOMINA DE EMPLEADOS =====");
+
+        for (int i = 0; i < n; i++)
+        {
+            string nombre = empleados[i, 0];
+            double salario = salarios[i];
+
+            if (salario < 2000000)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Empleado: " + nombre + " | Salario: $" + salario);
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine("Empleado: " + nombre + " | Salario: $" + salario);
+            }
+        }
+    }
+}
